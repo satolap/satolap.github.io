@@ -136,6 +136,8 @@ def summary_and_assurance(md: str) -> tuple[str, str]:
         t = para.strip()
         if not t or t.startswith(("#", "!", "|", "```", "<", "-", "*", "Uses beta", "Assurance", "This module's state")):
             continue
+        if t.startswith("See the [state and plan protection guide]"):
+            continue
         summ = re.sub(r"\s+", " ", t)
         break
     summ = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", summ)  # plain text for cards
